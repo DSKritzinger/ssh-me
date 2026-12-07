@@ -10,11 +10,12 @@ import (
 
 func main() {
 	serve := flag.Bool("ssh", false, "serve over SSH")
+	listen := flag.String("listen", "127.0.0.1:23234", "SSH listen address")
 	flag.Parse()
 
 	var err error
 	if *serve {
-		err = serveSSH()
+		err = serveSSH(*listen)
 	} else {
 		_, err = tea.NewProgram(model{}).Run()
 	}

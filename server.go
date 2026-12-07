@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"net"
 	"os"
 
 	tea "charm.land/bubbletea/v2"
@@ -14,18 +13,13 @@ import (
 	wishtea "charm.land/wish/v2/bubbletea"
 )
 
-const (
-	host = "127.0.0.1"
-	port = "23234"
-)
-
-func serveSSH() error {
+func serveSSH(address string) error {
 	if err := os.MkdirAll(".ssh", 0o700); err != nil {
 		return fmt.Errorf("create host key directory: %w", err)
 	}
 
 	srv, err := wish.NewServer(
-		wish.WithAddress(net.JoinHostPort(host, port)),
+		wish.WithAddress(address),
 		wish.WithHostKeyPath(".ssh/id_ed25519"),
 		wish.WithMiddleware(
 			wishtea.Middleware(newSSHModel),
@@ -37,7 +31,7 @@ func serveSSH() error {
 		log.Error("configure SSH server", "error", err)
 	}
 
-	log.Info("Starting SSH server", "host", host, "port", port)
+	log.Info("Starting SSH server", "address", address)
 	return srv.ListenAndServe()
 }
 

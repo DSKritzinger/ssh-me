@@ -1,0 +1,10 @@
+services:
+  ssh:
+    build: .
+    ports:
+      - "127.0.0.1:23236:23234"
+    volumes:
+      - ssh-host-keys:/app/.ssh
+
+volumes:
+  ssh-host-keys:
